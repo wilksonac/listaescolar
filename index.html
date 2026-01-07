@@ -1,0 +1,426 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+    <meta name="theme-color" content="#F2F2F7">
+    <title>Material Escolar</title>
+    <style>
+        :root {
+            --ios-bg: #F2F2F7;
+            --ios-card: #FFFFFF;
+            --ios-blue: #007AFF;
+            --ios-text: #000000;
+            --ios-gray: #8E8E93;
+            --ios-separator: #C6C6C8;
+            --ios-green: #34C759;
+            --ios-red: #FF3B30;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+            background-color: var(--ios-bg);
+            color: var(--ios-text);
+            margin: 0;
+            padding: 0;
+            padding-top: env(safe-area-inset-top);
+            padding-bottom: env(safe-area-inset-bottom);
+            -webkit-tap-highlight-color: transparent;
+            user-select: none;
+        }
+
+        /* Header e Título */
+        header {
+            padding: 20px 20px 10px 20px;
+            background: var(--ios-bg);
+        }
+
+        h1 {
+            font-size: 34px;
+            font-weight: 700;
+            margin: 0 0 15px 0;
+            letter-spacing: -0.5px;
+        }
+
+        /* Segmented Control (Abas estilo iOS) */
+        .segmented-control {
+            display: flex;
+            background: #E3E3E8;
+            border-radius: 9px;
+            padding: 2px;
+            margin-bottom: 20px;
+        }
+
+        .segment-btn {
+            flex: 1;
+            padding: 8px 0;
+            text-align: center;
+            font-size: 13px;
+            font-weight: 600;
+            border-radius: 7px;
+            border: none;
+            background: transparent;
+            color: black;
+            cursor: pointer;
+            transition: all 0.2s ease;
+        }
+
+        .segment-btn.active {
+            background: white;
+            box-shadow: 0 1px 3px rgba(0,0,0,0.12);
+        }
+
+        /* Barra de Progresso */
+        .progress-section {
+            padding: 0 20px 20px 20px;
+        }
+        
+        .progress-header {
+            display: flex;
+            justify-content: space-between;
+            font-size: 13px;
+            color: var(--ios-gray);
+            margin-bottom: 8px;
+            font-weight: 600;
+            text-transform: uppercase;
+        }
+
+        .progress-track {
+            background-color: #E5E5EA;
+            height: 10px;
+            border-radius: 10px;
+            overflow: hidden;
+        }
+
+        .progress-fill {
+            background-color: var(--ios-blue);
+            height: 100%;
+            width: 0%;
+            transition: width 0.4s cubic-bezier(0.1, 0.9, 0.2, 1);
+        }
+
+        /* Lista estilo iOS */
+        .list-container {
+            padding: 0 20px;
+            padding-bottom: 100px; /* Espaço para scroll final */
+        }
+
+        .ios-list {
+            background: var(--ios-card);
+            border-radius: 12px;
+            overflow: hidden;
+            margin-bottom: 25px;
+        }
+
+        .list-section-title {
+            font-size: 20px;
+            font-weight: 600;
+            margin: 25px 0 10px 5px;
+            color: black;
+        }
+
+        .list-item {
+            display: flex;
+            align-items: flex-start; /* Alinhamento topo para textos longos */
+            padding: 14px 16px;
+            background: var(--ios-card);
+            position: relative;
+            cursor: pointer;
+            transition: background 0.2s;
+        }
+
+        .list-item:active {
+            background-color: #F2F2F7;
+        }
+
+        /* Linha separadora (exceto no último item) */
+        .list-item:not(:last-child):after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            right: 0;
+            left: 50px; /* Alinhado com o texto */
+            height: 1px;
+            background-color: #E5E5EA;
+        }
+
+        /* Checkbox Círculo Estilo Apple Reminders */
+        .checkbox-circle {
+            width: 22px;
+            height: 22px;
+            border-radius: 50%;
+            border: 2px solid #C5C5C7;
+            margin-right: 14px;
+            flex-shrink: 0; /* Não esmaga o circulo */
+            position: relative;
+            margin-top: 2px;
+            transition: all 0.2s;
+        }
+
+        /* Estado Marcado */
+        .list-item.checked .checkbox-circle {
+            background-color: var(--ios-blue);
+            border-color: var(--ios-blue);
+        }
+
+        .list-item.checked .checkbox-circle::after {
+            content: '';
+            position: absolute;
+            left: 7px;
+            top: 3px;
+            width: 5px;
+            height: 10px;
+            border: solid white;
+            border-width: 0 2px 2px 0;
+            transform: rotate(45deg);
+        }
+
+        .item-text {
+            font-size: 17px;
+            line-height: 1.4;
+            color: var(--ios-text);
+            transition: color 0.2s;
+        }
+
+        .list-item.checked .item-text {
+            color: var(--ios-gray);
+            text-decoration: line-through;
+        }
+
+        .hidden { display: none; }
+
+        /* Botão Reset */
+        .btn-reset {
+            background: white;
+            color: var(--ios-red);
+            width: 100%;
+            padding: 15px;
+            border-radius: 12px;
+            border: none;
+            font-size: 17px;
+            font-weight: 600;
+            margin-top: 20px;
+            margin-bottom: 40px;
+        }
+        
+        .btn-reset:active {
+            background-color: #f0f0f0;
+        }
+
+    </style>
+</head>
+<body>
+
+<header>
+    <h1>Materiais</h1>
+    <div class="segmented-control">
+        <button class="segment-btn active" onclick="switchTab('2ano')" id="btn-2ano">2º Ano</button>
+        <button class="segment-btn" onclick="switchTab('45ano')" id="btn-45ano">4º e 5º Ano</button>
+    </div>
+</header>
+
+<div class="progress-section">
+    <div class="progress-header">
+        <span>Progresso</span>
+        <span id="progressText">0%</span>
+    </div>
+    <div class="progress-track">
+        <div class="progress-fill" id="progressFill"></div>
+    </div>
+</div>
+
+<div id="listContainer" class="list-container">
+    </div>
+
+<script>
+    // DADOS DAS LISTAS (Transcritos das imagens)
+    const schoolData = {
+        '2ano': [
+            { cat: "Uso Individual", items: [
+                "01 Garrafinha squeeze (300ml) com alça",
+                "01 Tesoura sem ponta (nome gravado)",
+                "01 Estojo escolar (trazer diariamente)",
+                "01 Régua 30cm (plástico resistente)",
+                "02 Colas tenaz pequena",
+                "06 Cadernos capa dura 96 folhas (grande)",
+                "04 Livros paradidáticos (Maralto)",
+                "01 Dicionário",
+                "01 Tabuada simples",
+                "01 Gibi adequado para idade",
+                "01 Revista caça palavras/cruzadas",
+                "01 Pacote 25 folhas p/ plastificação",
+                "01 Pacote 25 folhas papel adesivo A4",
+                "01 Agenda escolar pequena",
+                "02 Resmas de papel A4",
+                "01 Caderno de caligrafia"
+            ]},
+            { cat: "Uniforme", items: [
+                "Camiseta / Short / Saia (Modelo exclusivo)",
+                "Tênis, sapato ou chinelo com rabicho"
+            ]}
+        ],
+        '45ano': [
+            { cat: "Uso Pessoal", items: [
+                "01 Garrafinha squeeze (300ml) com alça",
+                "01 Tesoura sem ponta (nome gravado)",
+                "01 Régua 30cm (plástico resistente)",
+                "01 Cola tenaz peq. (usar na bolsa)",
+                "05 Cadernos capa dura 96 folhas (grande)",
+                "02 Cadernos capa dura 50 folhas",
+                "01 Caderno capa dura 40 folhas (caligrafia)",
+                "01 Dicionário Aurélio",
+                "01 Tabuada simples",
+                "01 Agenda escolar pequena",
+                "01 Pasta portfólio com 100 folhas",
+                "01 Pacote 25 folhas papel cartolina A4",
+                "01 Pacote 100 folhas A4 plastificação (apenas 3º Ano)",
+                "01 Pacote folha p/ encadernação (4º e 5º Ano)",
+                "01 Caixa material dourado (apenas 3º Ano)",
+                "Livros paradidáticos - Maralto"
+            ]}
+        ]
+    };
+
+    let currentYear = '2ano';
+
+    function init() {
+        // Tenta recuperar a última aba acessada ou usa 2ano
+        const lastTab = localStorage.getItem('lastTab');
+        if(lastTab && schoolData[lastTab]) {
+            currentYear = lastTab;
+        }
+        
+        updateTabUI();
+        renderList();
+    }
+
+    function switchTab(year) {
+        currentYear = year;
+        localStorage.setItem('lastTab', year);
+        updateTabUI();
+        renderList();
+    }
+
+    function updateTabUI() {
+        document.getElementById('btn-2ano').className = `segment-btn ${currentYear === '2ano' ? 'active' : ''}`;
+        document.getElementById('btn-45ano').className = `segment-btn ${currentYear === '45ano' ? 'active' : ''}`;
+    }
+
+    function renderList() {
+        const container = document.getElementById('listContainer');
+        container.innerHTML = '';
+        
+        // Recupera o estado (checkboxes marcados) para o ano atual
+        const savedState = JSON.parse(localStorage.getItem(`checklist_${currentYear}`)) || {};
+
+        let globalIndex = 0; // Para criar IDs únicos
+
+        schoolData[currentYear].forEach(group => {
+            // Título da Seção
+            const title = document.createElement('div');
+            title.className = 'list-section-title';
+            title.textContent = group.cat;
+            container.appendChild(title);
+
+            // Grupo (Cartão branco arredondado)
+            const listGroup = document.createElement('div');
+            listGroup.className = 'ios-list';
+
+            group.items.forEach(itemText => {
+                const currentIndex = globalIndex;
+                const isChecked = savedState[currentIndex] || false;
+
+                const itemDiv = document.createElement('div');
+                itemDiv.className = `list-item ${isChecked ? 'checked' : ''}`;
+                itemDiv.onclick = () => toggleItem(currentIndex, itemDiv);
+
+                // Checkbox visual
+                const checkbox = document.createElement('div');
+                checkbox.className = 'checkbox-circle';
+
+                // Texto
+                const textSpan = document.createElement('span');
+                textSpan.className = 'item-text';
+                textSpan.textContent = itemText;
+
+                itemDiv.appendChild(checkbox);
+                itemDiv.appendChild(textSpan);
+                listGroup.appendChild(itemDiv);
+
+                globalIndex++;
+            });
+
+            container.appendChild(listGroup);
+        });
+
+        // Adiciona botão de reset no final
+        const resetBtn = document.createElement('button');
+        resetBtn.className = 'btn-reset';
+        resetBtn.textContent = 'Limpar Lista';
+        resetBtn.onclick = resetList;
+        container.appendChild(resetBtn);
+
+        updateProgress(globalIndex);
+    }
+
+    function toggleItem(index, element) {
+        const savedState = JSON.parse(localStorage.getItem(`checklist_${currentYear}`)) || {};
+        
+        // Inverte o estado
+        if (savedState[index]) {
+            delete savedState[index];
+            element.classList.remove('checked');
+            // Feedback tátil simples (vibração se suportado)
+            if(navigator.vibrate) navigator.vibrate(10);
+        } else {
+            savedState[index] = true;
+            element.classList.add('checked');
+            if(navigator.vibrate) navigator.vibrate([5,5]); // Vibração dupla leve
+        }
+
+        localStorage.setItem(`checklist_${currentYear}`, JSON.stringify(savedState));
+        
+        // Recalcular progresso
+        updateProgress();
+    }
+
+    function updateProgress(totalItemsOverride) {
+        // Conta total de itens se não passado
+        let total = totalItemsOverride;
+        if (!total) {
+            total = 0;
+            schoolData[currentYear].forEach(g => total += g.items.length);
+        }
+
+        const savedState = JSON.parse(localStorage.getItem(`checklist_${currentYear}`)) || {};
+        const checkedCount = Object.keys(savedState).length;
+        
+        const percentage = total === 0 ? 0 : Math.round((checkedCount / total) * 100);
+
+        document.getElementById('progressFill').style.width = `${percentage}%`;
+        document.getElementById('progressText').textContent = `${percentage}%`;
+
+        // Muda cor da barra se completar
+        if (percentage === 100) {
+            document.getElementById('progressFill').style.backgroundColor = 'var(--ios-green)';
+        } else {
+            document.getElementById('progressFill').style.backgroundColor = 'var(--ios-blue)';
+        }
+    }
+
+    function resetList() {
+        if(confirm('Tem certeza que deseja desmarcar todos os itens desta lista?')) {
+            localStorage.removeItem(`checklist_${currentYear}`);
+            renderList();
+        }
+    }
+
+    // Inicia o app
+    init();
+
+</script>
+
+</body>
+</html>
